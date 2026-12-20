@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>윷놀이 승률 도우미</title>
+  <title>윷놀이 완전판 승률 도우미</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="container">
-    <h1>윷놀이 최적 수 추천기</h1>
-    <p class="subtitle">현재 말 위치와 나온 윷을 입력하면 업기·잡기·지름길 기대값을 계산합니다.</p>
+    <h1>윷놀이 완전판 최적 수 추천기</h1>
+    <p class="subtitle">29칸 실제 윷판(대각선 지름길 2개·방)과 4개 말·백도(-1)를 정확히 계산합니다.</p>
 
     <section class="panel">
       <h2>1. 나온 윷 선택</h2>
       <div class="yut-buttons" id="yutButtons">
+        <button data-step="-1">백도 (-1)</button>
         <button data-step="1" class="active">도 (1)</button>
         <button data-step="2">개 (2)</button>
         <button data-step="3">걸 (3)</button>
@@ -23,32 +24,54 @@
     </section>
 
     <section class="panel">
-      <h2>2. 말 상태 입력 (0=대기, 1~20=외곽/지름길 진행도, 99=완주)</h2>
+      <h2>2. 말 위치 입력 (0=대기, 1~29=판, 99=완주)</h2>
       <div class="grid">
         <div>
-          <label>내 말 1 위치</label>
+          <label>내 말 1</label>
           <input type="number" id="my1" value="0" min="0" max="99" />
         </div>
         <div>
-          <label>내 말 2 위치</label>
+          <label>내 말 2</label>
           <input type="number" id="my2" value="0" min="0" max="99" />
         </div>
         <div>
-          <label>상대 말 위치(쉼표 구분)</label>
-          <input type="text" id="enemy" value="6, 12" />
+          <label>내 말 3</label>
+          <input type="number" id="my3" value="0" min="0" max="99" />
         </div>
         <div>
-          <label>지름길 보너스 가중치</label>
-          <input type="number" id="shortcutBonus" value="18" min="0" max="50" />
+          <label>내 말 4</label>
+          <input type="number" id="my4" value="0" min="0" max="99" />
         </div>
       </div>
-      <button id="calcBtn" class="primary">최적 행동 계산</button>
+
+      <div class="grid" style="margin-top:12px;">
+        <div>
+          <label>상대 말 위치 (쉼표 구분, 예: 5, 25, 28)</label>
+          <input type="text" id="enemy" value="6, 25" />
+        </div>
+        <div>
+          <label>지름길 진입 가중치 (기본 22)</label>
+          <input type="number" id="shortcutBonus" value="22" min="0" max="60" />
+        </div>
+      </div>
+
+      <button id="calcBtn" class="primary">최적 행동 계산하기</button>
     </section>
 
     <section class="panel result" id="resultBox">
       <h2>추천 결과</h2>
-      <p id="recommendation">버튼을 눌러 계산하세요.</p>
+      <p id="recommendation">위에서 나온 윷과 말 위치를 입력하고 버튼을 눌러주세요.</p>
       <ul id="breakdown"></ul>
+    </section>
+
+    <section class="panel guide">
+      <h2>위치 번호 빠른 참조표</h2>
+      <ul>
+        <li><strong>외곽:</strong> 0(대기) → 1~4 → <strong>5(우상단 모)</strong> → 6~9 → <strong>10(좌상단 모)</strong> → 11~14 → 15(좌하단 모) → 16~19 → <strong>20(도착)</strong></li>
+        <li><strong>대각선 1 (5번에서 꺾음):</strong> 5 → 21 → 22 → <strong>25(방)</strong> → 23 → 24 → 15</li>
+        <li><strong>대각선 2 (10번에서 꺾음):</strong> 10 → 26 → 27 → <strong>25(방)</strong> → 28 → 29 → 20</li>
+        <li><strong>완주:</strong> 99 (또는 20번을 넘어가면 자동 완주 처리)</li>
+      </ul>
     </section>
   </main>
 
