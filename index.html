@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>윷놀이 승률 도우미</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>윷놀이 최적 수 추천기</h1>
+    <p class="subtitle">현재 말 위치와 나온 윷을 입력하면 업기·잡기·지름길 기대값을 계산합니다.</p>
+
+    <section class="panel">
+      <h2>1. 나온 윷 선택</h2>
+      <div class="yut-buttons" id="yutButtons">
+        <button data-step="1" class="active">도 (1)</button>
+        <button data-step="2">개 (2)</button>
+        <button data-step="3">걸 (3)</button>
+        <button data-step="4">윷 (4)</button>
+        <button data-step="5">모 (5)</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. 말 상태 입력 (0=대기, 1~20=외곽/지름길 진행도, 99=완주)</h2>
+      <div class="grid">
+        <div>
+          <label>내 말 1 위치</label>
+          <input type="number" id="my1" value="0" min="0" max="99" />
+        </div>
+        <div>
+          <label>내 말 2 위치</label>
+          <input type="number" id="my2" value="0" min="0" max="99" />
+        </div>
+        <div>
+          <label>상대 말 위치(쉼표 구분)</label>
+          <input type="text" id="enemy" value="6, 12" />
+        </div>
+        <div>
+          <label>지름길 보너스 가중치</label>
+          <input type="number" id="shortcutBonus" value="18" min="0" max="50" />
+        </div>
+      </div>
+      <button id="calcBtn" class="primary">최적 행동 계산</button>
+    </section>
+
+    <section class="panel result" id="resultBox">
+      <h2>추천 결과</h2>
+      <p id="recommendation">버튼을 눌러 계산하세요.</p>
+      <ul id="breakdown"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
