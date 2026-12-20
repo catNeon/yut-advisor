@@ -1,0 +1,13 @@
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: #111318; color: #f3f4f6; }
+.container { max-width: 720px; margin: 40px auto; padding: 0 16px; }
+.subtitle { color: #9ca3af; margin-top: -8px; }
+.panel { background: #1b1f2a; border: 1px solid #2d3343; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.yut-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+button { background: #272d3d; color: #f3f4f6; border: 1px solid #3c455d; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+button.active { background: #2563eb; border-color: #3b82f6; }
+button.primary { margin-top: 14px; width: 100%; background: #16a34a; border-color: #22c55e; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 4px; }
+input { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid #3c455d; background: #111318; color: #fff; }
+ul { padding-left: 18px; line-height: 1.7; }
